@@ -2,7 +2,8 @@
 
 **I Search What I Want** — buscador web independiente construido con Next.js y TypeScript.
 
-> Versión 3.0: la aplicación consulta resultados web reales mediante la API de Brave Search, Google y Duck Duck Go .E s todavía un rastreador con índice propios: La clave de Brave se mantiene en el servidor y nunca se envía al navegador.
+> Versión 3.0: la aplicación consulta resultados web reales mediante la API de Brave Search, Google y Duck Duck Go .y ya es
+> un rastreador con índice propios: La clave de Brave se mantiene en el servidor y nunca se envía al navegador.
 
 ## Requisitos
 
@@ -45,7 +46,7 @@ Para una compilación de producción ejecuta `npm run build` y después `npm sta
 
 ## Búsqueda actual
 
-- Búsqueda web real usando Brave Search API.
+- Búsqueda web real usando Brave Search API, Duck Duck Go y Google.
 - Filtro por categoría: web o noticias.
 - Filtro de búsqueda segura.
 - Paginación de resultados (hasta diez páginas, según el límite de paginación del proveedor).

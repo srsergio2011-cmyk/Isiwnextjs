@@ -2,7 +2,7 @@
 
 **I Search What I Want** — buscador web independiente construido con Next.js y TypeScript.
 
-> Versión 2.0: la aplicación consulta resultados web reales mediante la API de Brave Search. No es todavía un rastreador ni un índice propios: estos requieren infraestructura adicional. La clave de Brave se mantiene en el servidor y nunca se envía al navegador.
+> Versión 3.0: la aplicación consulta resultados web reales mediante la API de Brave Search, Google y Duck Duck Go .E s todavía un rastreador con índice propios: La clave de Brave se mantiene en el servidor y nunca se envía al navegador.
 
 ## Requisitos
 
@@ -58,6 +58,7 @@ La disponibilidad, los límites y las condiciones de uso dependen de la cuenta y
 | Variable | Descripción |
 | --- | --- |
 | `BRAVE_SEARCH_API_KEY` | Clave privada de Brave Search API; solo se lee en el servidor. |
+SERPAPI_API_KEY` (Para Google y Duck Duck Go)
 
 ## Estructura principal
 
@@ -73,6 +74,6 @@ src/
     └── brave-search.ts  # Cliente del proveedor, ejecutado en servidor
 ```
 
-## Siguiente etapa
+## Siguiente etapa (4.0
 
-La búsqueda propia requiere construir por separado un rastreador que respete `robots.txt` y las condiciones de cada sitio, una cola de trabajos, almacenamiento, extracción de contenido e índice de búsqueda. Esta versión usa un proveedor externo para ofrecer resultados web reales mientras ISWIW evoluciona hacia esa arquitectura.
+La búsqueda propia requiere construir por separado un rastreador que respete `robots.txt` y las condiciones de cada sitio, una cola de trabajos, almacenamiento, extracción de contenido e índice de búsqueda. Esta versión usa un proveedor externo para ofrecer resultados web reales mientras ISWIW evoluciona hacia esa arquitectura, aparte de arreglar Bugs menores en Next js, Sharp y Postcss

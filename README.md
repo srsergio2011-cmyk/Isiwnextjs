@@ -1,15 +1,25 @@
 # ISWIW
 
-**I Search What I Want** — buscador web independiente construido con Next.js y TypeScript.
+**I Search What I Want** es un buscador web independiente construido con Next.js y TypeScript. Combina un índice propio con proveedores externos para ampliar y complementar los resultados.
 
-> Versión 3.0: la aplicación consulta resultados web reales mediante la API de Brave Search, Google y Duck Duck Go .y ya es
-> un rastreador con índice propios: La clave de Brave se mantiene en el servidor y nunca se envía al navegador.
+## Cómo funciona
+
+ISWIW reúne resultados de dos fuentes:
+
+- **Índice propio:** contenido recopilado y mantenido por el proyecto.
+- **APIs de búsqueda externas:** Brave Search y Google y DuckDuckGo mediante SerpApi, según la configuración disponible.
+
+La integración de proveedores permite ofrecer resultados sin depender exclusivamente del índice propio. Las claves de API se configuran en el servidor y no deben exponerse al navegador.
+
+La búsqueda incluye categorías web y noticias, búsqueda segura y paginación. La disponibilidad, el número de resultados y los límites dependen del proveedor y de la cuenta configurada. Si un proveedor no está configurado o devuelve un error, la aplicación muestra un aviso en la página de resultados.
 
 ## Requisitos
 
 - Node.js 20.9 o posterior
 - npm 10 o posterior
-- Una clave de API de Brave Search: [brave.com/search/api](https://brave.com/search/api/)
+- Claves de API de los proveedores que quieras habilitar:
+  - [Brave Search API](https://brave.com/search/api/)
+  - [SerpApi](https://serpapi.com/) para Google y DuckDuckGo
 
 ## Instalación y ejecución local
 
@@ -20,61 +30,50 @@
    cd Isiwnextjs
    ```
 
-2. Instala las dependencias. Este comando completa también `package-lock.json` con las dependencias transitivas:
+2. Instala las dependencias:
 
    ```bash
    npm install
    ```
 
-3. Crea `.env.local` a partir de la plantilla y añade tu clave de Brave:
+3. Crea el archivo local de variables de entorno:
 
    ```bash
    cp .env.example .env.local
    ```
 
-   Edita `.env.local` y asigna tu clave a `BRAVE_SEARCH_API_KEY`. No compartas ni subas este archivo.
+4. Añade las claves de los proveedores que vayas a utilizar. Por ejemplo:
 
-4. Inicia el servidor de desarrollo:
+   ```env
+   BRAVE_SEARCH_API_KEY=tu_clave_de_brave
+   SERPAPI_API_KEY=tu_clave_de_serpapi
+   ```
+
+   `.env.example` incluye la variable de Brave; añade `SERPAPI_API_KEY` si vas a usar Google o DuckDuckGo. No compartas ni subas `.env.local`.
+
+5. Inicia el servidor de desarrollo y abre [http://localhost:3000](http://localhost:3000):
 
    ```bash
    npm run dev
    ```
 
-5. Abre [http://localhost:3000](http://localhost:3000).
+Para comprobar los tipos y generar una compilación de producción:
 
-Para una compilación de producción ejecuta `npm run build` y después `npm start`. Puedes comprobar los tipos con `npm run typecheck`.
-
-## Búsqueda actual
-
-- Búsqueda web real usando Brave Search API, Duck Duck Go y Google.
-- Filtro por categoría: web o noticias.
-- Filtro de búsqueda segura.
-- Paginación de resultados (hasta diez páginas, según el límite de paginación del proveedor).
-- Estados de carga durante la navegación, errores visibles y estado sin resultados.
-
-La disponibilidad, los límites y las condiciones de uso dependen de la cuenta y del proveedor. Si la clave falta o la API responde con error, ISWIW muestra un mensaje en la página de búsqueda.
+```bash
+npm run typecheck
+npm run build
+npm start
+```
 
 ## Configuración
 
-| Variable | Descripción |
+| Variable | Uso |
 | --- | --- |
-| `BRAVE_SEARCH_API_KEY` | Clave privada de Brave Search API; solo se lee en el servidor. |
-SERPAPI_API_KEY` (Para Google y Duck Duck Go)
-(Solo se lee en el servidor)
-## Estructura principal
+| `BRAVE_SEARCH_API_KEY` | Clave privada de Brave Search API. |
+| `SERPAPI_API_KEY` | Clave privada de SerpApi para búsquedas de Google y DuckDuckGo. |
 
-```text
-src/
-├── app/
-│   ├── search/page.tsx  # Resultados, filtros, errores y paginación
-│   ├── layout.tsx       # Layout global y estilos
-│   └── page.tsx         # Inicio
-├── components/
-│   └── search-form.tsx  # Formulario y estado de carga
-└── lib/
-    └── brave-search.ts  # Cliente del proveedor, ejecutado en servidor
-```
+Configura solo las variables correspondientes a los proveedores habilitados. Mantén todas las claves en variables de entorno del servidor; no uses prefijos `NEXT_PUBLIC_` para secretos.
 
-## Siguiente etapa (4.0
+## Desarrollo futuro
 
-La búsqueda propia requiere construir por separado un rastreador que respete `robots.txt` y las condiciones de cada sitio, una cola de trabajos, almacenamiento, extracción de contenido e índice de búsqueda. Esta versión usa un proveedor externo para ofrecer resultados web reales mientras ISWIW evoluciona hacia esa arquitectura, aparte de arreglar Bugs menores en Next js, Sharp y Postcss
+El índice propio y las integraciones con proveedores son componentes distintos y pueden evolucionar de forma independiente. Las mejoras del índice pueden incluir ampliar la cobertura, actualizar documentos y optimizar la relevancia; las integraciones externas siguen sujetas a sus APIs, límites y condiciones de uso.

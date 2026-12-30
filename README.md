@@ -60,7 +60,7 @@ La disponibilidad, los límites y las condiciones de uso dependen de la cuenta y
 | --- | --- |
 | `BRAVE_SEARCH_API_KEY` | Clave privada de Brave Search API; solo se lee en el servidor. |
 SERPAPI_API_KEY` (Para Google y Duck Duck Go)
-
+(Solo se lee en el servidor)
 ## Estructura principal
 
 ```text
